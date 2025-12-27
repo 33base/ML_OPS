@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ml-model-ingress
+  annotations:
+    # Кажемо кластеру, що цей конфіг для Nginx
+    kubernetes.io/ingress.class: nginx
+    # Опціонально: прибираємо ліміт на розмір тіла запиту (для великих файлів в ML)
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ml-model-service # Ім'я з файлу service.yaml
+                port:
+                  number: 80 # Порт з файлу service.yaml

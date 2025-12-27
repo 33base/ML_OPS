@@ -1,0 +1,16 @@
+apiVersion: skaffold/v4beta7
+kind: Config
+metadata:
+  name: mlops-lab
+build:
+  artifacts:
+    - image: my-ml-model-v1       # Ім'я образу (як у k8s/deployment.yaml)
+      docker:
+        dockerfile: Dockerfile
+  local:
+    push: false                # Важливо! Не намагатися пушити в Docker Hub, бо ми локально
+manifests:
+  rawYaml:
+    - k8s/*.yaml               # Скаффолд буде слідкувати за всіма файлами в папці k8s
+deploy:
+  kubectl: {}                  # Використовувати kubectl для деплою

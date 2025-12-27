@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-model-deployment
+spec:
+  replicas: 1  # Кількість копій програми
+  selector:
+    matchLabels:
+      app: ml-model
+  template:
+    metadata:
+      labels:
+        app: ml-model
+    spec:
+      containers:
+        - name: ml-container
+          image: my-ml-model-v1 # Наш імпортований образ
+          imagePullPolicy: IfNotPresent # Важливо! Не лізти в інтернет за образом
+          ports:
+            - containerPort: 8000
+          resources: # Good practice: обмежувати ресурси
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
