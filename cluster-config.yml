@@ -1,0 +1,19 @@
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: mlops-cluster
+servers: 1
+agents: 2
+ports:
+  - port: 8080:80    # Ми будемо заходити на localhost:8080
+    nodeFilters:
+      - loadbalancer
+options:
+  k3d:
+    wait: true
+    timeout: "60s"
+  k3s:
+    extraArgs:
+      - arg: --disable=traefik # Вимикаємо стандартний трафік-менеджер
+        nodeFilters:
+          - server:*
