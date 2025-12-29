@@ -4,7 +4,7 @@ metadata:
   name: mlops-lab
 build:
   artifacts:
-    - image: my-ml-model-v1       # Ім'я образу (як у k8s/deployment.yaml)
+    - image: my-ml-model      # Ім'я образу (як у k8s/deployment.yaml)
       docker:
         dockerfile: Dockerfile
   local:

@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: ml-container
-          image: my-ml-model-v1 # Наш імпортований образ
+          image: my-ml-model # Наш імпортований образ
           imagePullPolicy: IfNotPresent # Важливо! Не лізти в інтернет за образом
           ports:
             - containerPort: 8000

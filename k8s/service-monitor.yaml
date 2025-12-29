@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: ml-model-monitor
+  labels:
+    release: monitoring # ВАЖЛИВО: це каже Prometheus оператору підхопити цей конфіг
+spec:
+  selector:
+    matchLabels:
+      app: ml-model # Має співпадати з міткою в твоєму Service (service.yaml)
+  endpoints:
+    - port: http    # Має співпадати з ім'ям порту в Service (service.yaml)
+      path: /metrics
+      interval: 15s

@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 import joblib
 import numpy as np
 import os
+from prometheus_fastapi_instrumentator import Instrumentator
 
 # Глобальна змінна для моделі
 ml_models = {}
@@ -23,6 +24,7 @@ async def lifespan(app: FastAPI):
     ml_models.clear()
 
 app = FastAPI(lifespan=lifespan)
+Instrumentator().instrument(app).expose(app)
 
 @app.get("/")
 def read_root():
@@ -40,5 +42,5 @@ def predict(value: float):
     return {
         "input": value,
         "prediction": round(prediction, 4),
-        "source": "scikit-learn model"
+        "source": "scikit-learn model test"
     }
